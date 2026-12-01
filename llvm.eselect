@@ -4,7 +4,7 @@
 
 DESCRIPTION="Manage multiple installed llvm versions"
 MAINTAINER="Fabian Dreer <infrasonics@gmx.de>"
-VERSION=20220206
+VERSION=20261201
 
 inherit config
 
