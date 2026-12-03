@@ -4,7 +4,7 @@
 
 DESCRIPTION="Manage multiple installed llvm versions"
 MAINTAINER="Fabian Dreer <infrasonics@gmx.de>"
-VERSION=20261201
+VERSION=20261203
 
 inherit config
 
@@ -160,7 +160,8 @@ do_set() {
 	fi
 
 	update_env "${target}" || die -q "Could not update env file"
-	eselect env update || die -q "Could not update profile or ldconfig"
+	do_action env update || die -q "Could not update profile or ldconfig"
+	echo "LLVM environment set. Remember to run 'source /etc/profile' in open shells."
 }
 
 
@@ -187,4 +188,20 @@ do_show() {
 	write_kv_list_entry ${version} ""
 }
 
+### unset action ###
+describe_unset() {
+	echo "Unset the active LLVM version (removes ${ENVDLLVMFILE})"
+}
+
+do_unset() {
+	[[ -z $1 ]] || die -q "Too many parameters"
+
+	if [[ -f "${ENVDLLVMFILE}" ]]; then
+		rm -f "${ENVDLLVMFILE}" || die -q "Could not remove ${ENVDLLVMFILE}"
+		do_action env update
+		echo "LLVM environment unset. Remember to run 'source /etc/profile' in open shells."
+	else
+		echo "No active LLVM environment file found."
+	fi
+}
 # vim: ts=4 sw=4 noet fdm=marker
